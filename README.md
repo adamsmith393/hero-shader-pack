@@ -65,6 +65,10 @@ npm run dev    # http://localhost:5192 (index + one demo page per shader)
 npm run check  # tsc --noEmit && vite build && shader README heading check
 ```
 
+## GPU cost
+
+All five hold 60 fps with 0% dropped frames on an Apple M2 at 1440×900 and 2560×1440 (retina, `dprCap` 1.5: up to a 3840×2160 drawing buffer). Per-pixel cost and detail are in each shader's README. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
+
 ## License
 
 MIT © Adam Smith. See [LICENSE](LICENSE). Use the shaders in client work freely.

@@ -13,13 +13,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "check": "tsc --noEmit && vite build && node scripts/check-readmes.mjs"
+    "check": "tsc --noEmit && vite build && node scripts/check-readmes.mjs",
+    "measure": "vite build && node scripts/measure-gpu.mjs"
   },
   "dependencies": {
     "three": "^0.180.0"
   },
   "devDependencies": {
     "@types/three": "^0.180.0",
+    "puppeteer-core": "^24.43.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }

@@ -27,7 +27,13 @@ Uses the shared ladder (reduced motion, no WebGL, slow start). The poster is a C
 
 ## GPU cost
 
-TBD (measured).
+Measured: **holds 60 fps, 0% dropped frames** (longest frame 16.8 ms) on an Apple M2 at both 1440×900 and 2560×1440, retina, with `dprCap` 1.5, so drawing buffers of 2160×1350 and 3840×2160.
+
+Cost: 1 simplex noise evaluation plus a 5-step sin/cos caustic (30 sin/cos) per pixel.
+
+Older integrated GPUs and phones will be slower. If they can't keep up, the slow-start check (rung 3) drops to the poster instead of stuttering.
+
+_Headless Chrome on the real GPU, 5 s after warm-up, median of 3 runs. Dropped = a frame interval over 25 ms. Method: `npm run measure`._
 
 ## Gotchas
 
