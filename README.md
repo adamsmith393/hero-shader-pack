@@ -14,7 +14,42 @@ Not on npm: copy it in. Put this repo's `src/` folder in your project as `hero-s
 npm i three
 ```
 
-The shaders are `.glsl` files imported with Vite's `?raw` suffix, so it works as-is in Vite. Other bundlers need a raw-text loader for `.glsl`.
+The shaders use imports such as `import fragment from './fragment.glsl?raw'`.
+Vite supports these imports out of the box.
+
+### webpack 5
+
+Add a rule to load `.glsl?raw` imports as source strings:
+
+```js
+// webpack.config.cjs
+module.exports = {
+  module: {
+    rules: [{ test: /\.glsl$/i, resourceQuery: /\?raw$/, type: 'asset/source' }],
+  },
+};
+```
+
+### Next.js with webpack
+
+Add the same rule through the webpack hook:
+
+```js
+// next.config.mjs
+export default {
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.glsl$/i,
+      resourceQuery: /\?raw$/,
+      type: 'asset/source',
+    });
+    return config;
+  },
+};
+```
+
+On Next.js 16 or later, select webpack with `next dev --webpack` and
+`next build --webpack` so the hook runs. This configuration requires webpack.
 
 ## Usage
 
