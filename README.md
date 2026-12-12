@@ -1,6 +1,6 @@
 # hero-shader-pack
 
-![A tour of the five hero shaders: gradient mesh, noise grid, halftone, aurora and caustics, each behind a real headline](docs/tour.webp)
+![A tour of hero shaders: gradient mesh, noise grid, halftone, aurora and caustics, each behind a real headline](docs/tour.webp)
 
 Drop-in WebGL hero backgrounds for agency sites. The selling point is the fallback: every hero degrades to a static poster when motion or the GPU is not appropriate.
 
@@ -56,6 +56,7 @@ Other runtime behaviour: rendering pauses while the hero is offscreen (Intersect
 | `halftone` | Print-style rotated dot screen with a faint accent screen | `halftone` | [README](src/shaders/halftone/README.md) |
 | `aurora` | Soft drifting ribbons of peach and lilac light | `aurora` | [README](src/shaders/aurora/README.md) |
 | `caustics` | Slow, low-contrast pool-floor caustic light | `caustics` | [README](src/shaders/caustics/README.md) |
+| `contour` | Slow topographic lines over paper, precise and calm | `contour` | [README](src/shaders/contour/README.md) |
 
 A shader is `{ name, fragment, uniforms?, posterColors }`. The runtime prepends `uniform float uTime; uniform vec2 uResolution; uniform vec2 uPointer; varying vec2 vUv;` to `fragment`; `uPointer` is `(-1, -1)` unless `reactive: true` and the pointer has moved.
 
@@ -69,7 +70,7 @@ npm run check  # tsc --noEmit && vite build && shader README heading check
 
 ## GPU cost
 
-All five hold 60 fps with 0% dropped frames on an Apple M2 at 1440×900 and 2560×1440 (retina, `dprCap` 1.5: up to a 3840×2160 drawing buffer). Per-pixel cost and detail are in each shader's README. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
+The original five hold 60 fps with 0% dropped frames on an Apple M2 at 1440×900 and 2560×1440 (retina, `dprCap` 1.5: up to a 3840×2160 drawing buffer). `contour` costs 2 simplex evaluations per pixel, level with the cheapest of those; run `npm run measure -- contour` on a real GPU for its numbers. Per-pixel cost and detail are in each shader's README. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
 
 ## Contributing
 

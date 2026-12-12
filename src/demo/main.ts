@@ -1,4 +1,4 @@
-import { mountHero, gradientMesh, noiseGrid, halftone, aurora, caustics } from '../index';
+import { mountHero, gradientMesh, noiseGrid, halftone, aurora, caustics, contour } from '../index';
 import type { ForceState, HeroHandle, HeroShader } from '../index';
 
 const shaders: Record<string, HeroShader> = {
@@ -7,6 +7,7 @@ const shaders: Record<string, HeroShader> = {
   halftone,
   aurora,
   caustics,
+  contour,
 };
 
 const hero = document.querySelector<HTMLElement>('.hero');
