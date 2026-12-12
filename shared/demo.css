@@ -81,3 +81,7 @@ pre {
   letter-spacing: -0.03em;
   text-decoration: none;
 }
+
+/* Light copy for dark-heavy shaders (halftone). */
+.hero--light-copy,
+.hero--light-copy a { color: #fff; }
