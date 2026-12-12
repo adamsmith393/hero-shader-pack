@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Halftone · hero-shader-pack</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="../../shared/demo.css" />
+</head>
+<body>
+  <header class="hero" data-shader="halftone">
+    <div class="site-header"><span><a href="../../index.html">hero-shader-pack</a></span><span>halftone</span></div>
+    <h1>Printed, not rendered.</h1>
+    <p>A rotated dot screen whose dots swell and shrink with a slow noise field, with a faint second screen in accent. Ink on paper.</p>
+    <div class="state" data-readout></div>
+  </header>
+
+  <main class="explain">
+    <div>
+      <p class="label">halftone</p>
+      <h2>Halftone</h2>
+    </div>
+    <p>A classic print halftone: ink dots on a screen rotated 18 degrees, radius following a slow noise field and anti-aliased by pixel width. A coarser accent screen at a different angle sits at low coverage for a subtle two-colour feel. With <code>reactive: true</code> the dots swell near the pointer.</p>
+    <div>
+      <p class="label">Usage</p>
+      <pre><code>import { mountHero, halftone } from 'hero-shader-pack';
+const hero = mountHero(document.querySelector('.hero'), halftone);
+// hero.destroy() on teardown</code></pre>
+    </div>
+    <div>
+      <p class="label">Force a fallback state</p>
+      <div class="controls">
+        <button data-force="" aria-pressed="true">Live</button>
+        <button data-force="reduced-motion" aria-pressed="false">Reduced motion</button>
+        <button data-force="no-webgl" aria-pressed="false">No WebGL</button>
+        <button data-force="slow" aria-pressed="false">Slow device</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../../src/demo/main.ts"></script>
+</body>
+</html>
