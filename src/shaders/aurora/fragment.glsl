@@ -27,7 +27,9 @@ void main() {
 
   float lean = 0.0;
   if (uPointer.x >= 0.0) { // reactive: ribbons lean subtly toward the pointer
-    float near = exp(-pow((p.x - uPointer.x * aspect) / (0.45 * aspect), 2.0));
+    // d*d, not pow(d, 2.0): GLSL pow() is undefined for a negative base (NaN on some GPUs).
+    float dx = (p.x - uPointer.x * aspect) / (0.45 * aspect);
+    float near = exp(-dx * dx);
     lean = (uPointer.y - 0.5) * 0.12 * near;
   }
 
