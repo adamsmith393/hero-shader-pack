@@ -71,6 +71,10 @@ npm run check  # tsc --noEmit && vite build && shader README heading check
 
 All five hold 60 fps with 0% dropped frames on an Apple M2 at 1440×900 and 2560×1440 (retina, `dprCap` 1.5: up to a 3840×2160 drawing buffer). Per-pixel cost and detail are in each shader's README. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
 
+## Contributing
+
+New shaders, fixes and better measurements are welcome. See [CONTRIBUTING](https://github.com/adamsmith393/.github/blob/main/CONTRIBUTING.md), or start with a [good first issue](https://github.com/adamsmith393/hero-shader-pack/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+
 ## License
 
 MIT © Adam Smith. See [LICENSE](LICENSE). Use the shaders in client work freely.
