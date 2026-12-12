@@ -4,6 +4,8 @@
 
 Drop-in WebGL hero backgrounds for agency sites. The selling point is the fallback: every hero degrades to a static poster when motion or the GPU is not appropriate.
 
+**[Live demo →](https://adamsmith393.github.io/hero-shader-pack/)**
+
 ## Install
 
 Not on npm: copy it in. Put this repo's `src/` folder in your project as `hero-shader-pack/`, then install three:
