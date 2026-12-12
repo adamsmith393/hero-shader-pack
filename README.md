@@ -1,5 +1,51 @@
 # hero-shader-pack
 
-Drop-in WebGL hero backgrounds with a real fallback for reduced motion and low-power devices.
+Drop-in WebGL hero backgrounds for agency sites. The selling point is the fallback: every hero degrades to a static poster when motion or the GPU is not appropriate.
 
-Work in progress.
+## Usage
+
+```ts
+import { mountHero, gradientMesh } from 'hero-shader-pack';
+
+const hero = mountHero(document.querySelector('.hero')!, gradientMesh, {
+  dprCap: 1.5,        // max device pixel ratio (default 1.5)
+  poster: '/hero.jpg', // optional still; otherwise a CSS gradient from the shader's posterColors
+  reactive: false,    // feed pointer position to the shader (default false)
+});
+
+hero.destroy(); // disposes geometry, material, renderer; removes all listeners and DOM
+```
+
+`mountHero` prepends an `aria-hidden` layer (poster + canvas) behind the element's existing content. The element gets `position: relative` if it was static, and `isolation: isolate`; both are restored on `destroy()`.
+
+## The fallback ladder
+
+Checked in order. The first hit renders the poster and the GL loop never starts (or stops, for the runtime cases). The decision is exposed as `data-hero-state` on the element.
+
+| # | Check | `data-hero-state` |
+|---|-------|-------------------|
+| 1 | `prefers-reduced-motion: reduce`. Also watched at runtime: switching to reduce stops the loop and fades to the poster. | `poster-reduced-motion` |
+| 2 | No WebGL, or context creation fails with `failIfMajorPerformanceCaveat` (software rendering). A lost context also lands here. | `poster-no-webgl` |
+| 3 | Slow start: the median of the first 30 frames (after 2 warm-up frames) is over 33 ms. Stops and fades to the poster. | `poster-slow` |
+| - | None of the above | `running` |
+
+Other runtime behaviour: rendering pauses while the hero is offscreen (IntersectionObserver) or the tab is hidden; `uTime` only advances while running.
+
+`mountHero` also accepts `debugForce: 'reduced-motion' | 'no-webgl' | 'slow'`. It feeds the same checks above (it does not skip them), so the demo pages can show each poster state without changing OS settings.
+
+## Shaders
+
+| Shader | Look | Export | Docs |
+|--------|------|--------|------|
+| `gradient-mesh` | Slow domain-warped gradient, calm and premium | `gradientMesh` | [README](src/shaders/gradient-mesh/README.md) |
+| `noise-grid` | Dot-and-line grid bent by simplex noise, accent used sparingly | `noiseGrid` | [README](src/shaders/noise-grid/README.md) |
+
+A shader is `{ name, fragment, uniforms?, posterColors }`. The runtime prepends `uniform float uTime; uniform vec2 uResolution; uniform vec2 uPointer; varying vec2 vUv;` to `fragment`; `uPointer` is `(-1, -1)` unless `reactive: true` and the pointer has moved.
+
+## Develop
+
+```
+npm install
+npm run dev    # http://localhost:5192 (index + one demo page per shader)
+npm run check  # tsc --noEmit && vite build && shader README heading check
+```
