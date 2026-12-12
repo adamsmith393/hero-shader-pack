@@ -1,0 +1,83 @@
+/* Demo-page layout only. The shader runtime needs none of this. */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--space) calc(var(--space) * 1.5);
+}
+.hero .site-header { position: absolute; inset: 0 0 auto 0; }
+.hero h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: var(--step-4);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.hero p {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: var(--step-1);
+  line-height: 1.3;
+}
+.hero .state {
+  position: absolute;
+  right: var(--space);
+  bottom: calc(var(--space) * 1.5);
+  font: var(--step--1) var(--mono);
+  letter-spacing: 0.04em;
+}
+.hero .state b { color: var(--accent); font-weight: 600; }
+
+.explain {
+  display: grid;
+  gap: var(--space);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) var(--space);
+}
+.explain h2 { margin: 0; font-size: var(--step-2); letter-spacing: -0.03em; line-height: 1; }
+.explain p { margin: 0; max-width: 38rem; }
+.explain .label {
+  margin: 0 0 0.5rem;
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+pre {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  background: var(--ink);
+  color: var(--bg);
+  font: var(--step--1) / 1.6 var(--mono);
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.controls button {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+.controls button:hover { border-color: var(--accent); color: var(--accent); }
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Index page */
+.index { max-width: 64rem; margin: 0 auto; padding: calc(var(--space) * 2) var(--space); }
+.index h1 { margin: 0 0 1rem; font-size: var(--step-4); line-height: 0.95; letter-spacing: -0.04em; }
+.index ul { list-style: none; margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.index li a {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--step-2);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}

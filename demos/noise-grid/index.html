@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Noise grid · hero-shader-pack</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="../../shared/demo.css" />
+</head>
+<body>
+  <header class="hero" data-shader="noise-grid">
+    <div class="site-header"><span><a href="../../index.html">hero-shader-pack</a></span><span>noise-grid</span></div>
+    <h1>Precision, with a pulse.</h1>
+    <p>A fine grid of dots and hairlines, bent by simplex noise. Near-black on paper, accent used sparingly.</p>
+    <div class="state" data-readout></div>
+  </header>
+
+  <main class="explain">
+    <div>
+      <p class="label">noise-grid</p>
+      <h2>Noise grid</h2>
+    </div>
+    <p>A dot-and-line grid sampled through animated simplex noise: the grid itself stays crisp while the field it lives in breathes. Accent colour appears only on the rare dots at noise crests. With <code>reactive: true</code> the grid bulges away from the pointer.</p>
+    <div>
+      <p class="label">Usage</p>
+      <pre><code>import { mountHero, noiseGrid } from 'hero-shader-pack';
+const hero = mountHero(document.querySelector('.hero'), noiseGrid);
+// hero.destroy() on teardown</code></pre>
+    </div>
+    <div>
+      <p class="label">Force a fallback state</p>
+      <div class="controls">
+        <button data-force="" aria-pressed="true">Live</button>
+        <button data-force="reduced-motion" aria-pressed="false">Reduced motion</button>
+        <button data-force="no-webgl" aria-pressed="false">No WebGL</button>
+        <button data-force="slow" aria-pressed="false">Slow device</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../../src/demo/main.ts"></script>
+</body>
+</html>

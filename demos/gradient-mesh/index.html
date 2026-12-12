@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gradient mesh · hero-shader-pack</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="../../shared/demo.css" />
+</head>
+<body>
+  <header class="hero" data-shader="gradient-mesh">
+    <div class="site-header"><span><a href="../../index.html">hero-shader-pack</a></span><span>gradient-mesh</span></div>
+    <h1>Calm, in motion.</h1>
+    <p>A slow, domain-warped wash of paper, peach and lilac with a trace of accent. Behind a real headline.</p>
+    <div class="state" data-readout></div>
+  </header>
+
+  <main class="explain">
+    <div>
+      <p class="label">gradient-mesh</p>
+      <h2>Gradient mesh</h2>
+    </div>
+    <p>A domain-warped noise field blends the editorial palette with two soft tints. It drifts over minutes, not seconds, so it reads as atmosphere and never competes with the copy. Pointer parallax is available with <code>reactive: true</code>.</p>
+    <div>
+      <p class="label">Usage</p>
+      <pre><code>import { mountHero, gradientMesh } from 'hero-shader-pack';
+const hero = mountHero(document.querySelector('.hero'), gradientMesh);
+// hero.destroy() on teardown</code></pre>
+    </div>
+    <div>
+      <p class="label">Force a fallback state</p>
+      <div class="controls">
+        <button data-force="" aria-pressed="true">Live</button>
+        <button data-force="reduced-motion" aria-pressed="false">Reduced motion</button>
+        <button data-force="no-webgl" aria-pressed="false">No WebGL</button>
+        <button data-force="slow" aria-pressed="false">Slow device</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../../src/demo/main.ts"></script>
+</body>
+</html>
