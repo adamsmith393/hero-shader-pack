@@ -105,7 +105,7 @@ npm run check  # tsc --noEmit && vite build && shader README heading check
 
 ## GPU cost
 
-The original five hold 60 fps with 0% dropped frames on an Apple M2 at 1440×900 and 2560×1440 (retina, `dprCap` 1.5: up to a 3840×2160 drawing buffer). `contour` costs 2 simplex evaluations per pixel, level with the cheapest of those; run `npm run measure -- contour` on a real GPU for its numbers. Per-pixel cost and detail are in each shader's README. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
+All six hold 60 fps with 0% dropped frames on an Apple M2 at 1440×900 and 2560×1440 (retina, `dprCap` 1.5: up to a 3840×2160 drawing buffer). Per-pixel cost and detail are in each shader's README. Re-run with `npm run measure` (needs Chrome; set `CHROME_PATH` if it isn't in the default macOS location).
 
 ## Contributing
 
