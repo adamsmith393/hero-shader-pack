@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contour · hero-shader-pack</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="../../shared/demo.css" />
+</head>
+<body>
+  <header class="hero" data-shader="contour">
+    <div class="site-header"><span><a href="../../index.html">hero-shader-pack</a></span><span>contour</span></div>
+    <h1>Ground, slowly surveyed.</h1>
+    <p>Topographic lines drifting over paper. Calm, precise, and quiet behind the type.</p>
+    <div class="state" data-readout></div>
+  </header>
+
+  <main class="explain">
+    <div>
+      <p class="label">contour</p>
+      <h2>Contour</h2>
+    </div>
+    <p>One slow noise field is sliced into evenly spaced levels and drawn as soft ink contours over a paper, lilac and peach wash. With <code>reactive: true</code> the contours swell gently around the pointer.</p>
+    <div>
+      <p class="label">Usage</p>
+      <pre><code>import { mountHero, contour } from './hero-shader-pack';
+const hero = mountHero(document.querySelector('.hero'), contour);
+// hero.destroy() on teardown</code></pre>
+    </div>
+    <div>
+      <p class="label">Force a fallback state</p>
+      <div class="controls">
+        <button data-force="" aria-pressed="true">Live</button>
+        <button data-force="reduced-motion" aria-pressed="false">Reduced motion</button>
+        <button data-force="no-webgl" aria-pressed="false">No WebGL</button>
+        <button data-force="slow" aria-pressed="false">Slow device</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../../src/demo/main.ts"></script>
+</body>
+</html>
