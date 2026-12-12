@@ -1,5 +1,7 @@
 # hero-shader-pack
 
+![A tour of the five hero shaders: gradient mesh, noise grid, halftone, aurora and caustics, each behind a real headline](docs/tour.webp)
+
 Drop-in WebGL hero backgrounds for agency sites. The selling point is the fallback: every hero degrades to a static poster when motion or the GPU is not appropriate.
 
 ## Usage
