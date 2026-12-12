@@ -39,6 +39,9 @@ Other runtime behaviour: rendering pauses while the hero is offscreen (Intersect
 |--------|------|--------|------|
 | `gradient-mesh` | Slow domain-warped gradient, calm and premium | `gradientMesh` | [README](src/shaders/gradient-mesh/README.md) |
 | `noise-grid` | Dot-and-line grid bent by simplex noise, accent used sparingly | `noiseGrid` | [README](src/shaders/noise-grid/README.md) |
+| `halftone` | Print-style rotated dot screen with a faint accent screen | `halftone` | [README](src/shaders/halftone/README.md) |
+| `aurora` | Soft drifting ribbons of peach and lilac light | `aurora` | [README](src/shaders/aurora/README.md) |
+| `caustics` | Slow, low-contrast pool-floor caustic light | `caustics` | [README](src/shaders/caustics/README.md) |
 
 A shader is `{ name, fragment, uniforms?, posterColors }`. The runtime prepends `uniform float uTime; uniform vec2 uResolution; uniform vec2 uPointer; varying vec2 vUv;` to `fragment`; `uPointer` is `(-1, -1)` unless `reactive: true` and the pointer has moved.
 

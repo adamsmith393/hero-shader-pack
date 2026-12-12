@@ -1,9 +1,12 @@
-import { mountHero, gradientMesh, noiseGrid } from '../index';
+import { mountHero, gradientMesh, noiseGrid, halftone, aurora, caustics } from '../index';
 import type { ForceState, HeroHandle, HeroShader } from '../index';
 
 const shaders: Record<string, HeroShader> = {
   'gradient-mesh': gradientMesh,
   'noise-grid': noiseGrid,
+  halftone,
+  aurora,
+  caustics,
 };
 
 const hero = document.querySelector<HTMLElement>('.hero');
