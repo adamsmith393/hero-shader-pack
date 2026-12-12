@@ -13,7 +13,7 @@ Water, wellness, hospitality, anything that wants gentle shimmer behind type.
 ## Usage
 
 ```ts
-import { mountHero, caustics } from 'hero-shader-pack';
+import { mountHero, caustics } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, caustics, { reactive: false });
 // hero.destroy() on teardown

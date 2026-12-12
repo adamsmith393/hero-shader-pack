@@ -13,7 +13,7 @@ Calm, premium heroes with big type: studios, launches, editorial pages that want
 ## Usage
 
 ```ts
-import { mountHero, aurora } from 'hero-shader-pack';
+import { mountHero, aurora } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, aurora, { reactive: false });
 // hero.destroy() on teardown

@@ -11,7 +11,7 @@ Technical, precise, engineering-led brands; anything that wants motion without s
 ## Usage
 
 ```ts
-import { mountHero, noiseGrid } from 'hero-shader-pack';
+import { mountHero, noiseGrid } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, noiseGrid, { reactive: false });
 // hero.destroy() on teardown

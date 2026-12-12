@@ -11,7 +11,7 @@ Calm, premium hero backgrounds behind large type: studios, product launches, edi
 ## Usage
 
 ```ts
-import { mountHero, gradientMesh } from 'hero-shader-pack';
+import { mountHero, gradientMesh } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, gradientMesh, { reactive: false });
 // hero.destroy() on teardown

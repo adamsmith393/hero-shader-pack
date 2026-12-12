@@ -1,6 +1,13 @@
 {
   "name": "hero-shader-pack",
   "version": "0.1.0",
+  "description": "Drop-in WebGL hero backgrounds with real fallbacks for reduced motion and low-power devices.",
+  "license": "MIT",
+  "author": "Adam Smith (https://github.com/adamsmith393)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamsmith393/hero-shader-pack.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {

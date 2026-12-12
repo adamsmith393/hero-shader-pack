@@ -13,7 +13,7 @@ Editorial, print-influenced brands; magazines, studios, portfolios.
 ## Usage
 
 ```ts
-import { mountHero, halftone } from 'hero-shader-pack';
+import { mountHero, halftone } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, halftone, { reactive: false });
 // hero.destroy() on teardown

@@ -4,10 +4,20 @@
 
 Drop-in WebGL hero backgrounds for agency sites. The selling point is the fallback: every hero degrades to a static poster when motion or the GPU is not appropriate.
 
+## Install
+
+Not on npm: copy it in. Put this repo's `src/` folder in your project as `hero-shader-pack/`, then install three:
+
+```sh
+npm i three
+```
+
+The shaders are `.glsl` files imported with Vite's `?raw` suffix, so it works as-is in Vite. Other bundlers need a raw-text loader for `.glsl`.
+
 ## Usage
 
 ```ts
-import { mountHero, gradientMesh } from 'hero-shader-pack';
+import { mountHero, gradientMesh } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, gradientMesh, {
   dprCap: 1.5,        // max device pixel ratio (default 1.5)
@@ -54,3 +64,9 @@ npm install
 npm run dev    # http://localhost:5192 (index + one demo page per shader)
 npm run check  # tsc --noEmit && vite build && shader README heading check
 ```
+
+## License
+
+MIT © Adam Smith. See [LICENSE](LICENSE). Use the shaders in client work freely.
+
+The simplex noise in `src/shaders/common/noise.glsl` is by Ian McEwan, Ashima Arts (MIT). three.js is a dependency under its own MIT license.
