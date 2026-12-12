@@ -25,7 +25,7 @@ Uses the shared ladder (reduced motion, no WebGL, slow start). The poster is a C
 
 ## GPU cost
 
-TBD (measured by Adam).
+TBD (measured).
 
 ## Gotchas
 

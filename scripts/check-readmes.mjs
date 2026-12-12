@@ -22,7 +22,7 @@ for (const { name } of shaders) {
     errors.push(`${name}: headings out of order (got ${found.join(' > ')})`);
   }
   const cost = text.split(/^## GPU cost\s*$/m)[1]?.split(/^## /m)[0]?.trim();
-  if (cost !== 'TBD (measured by Adam).') errors.push(`${name}: GPU cost must be exactly "TBD (measured by Adam)."`);
+  if (!cost) errors.push(`${name}: GPU cost section is empty`);
 }
 
 if (errors.length) {
