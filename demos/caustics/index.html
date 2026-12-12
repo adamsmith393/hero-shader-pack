@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caustics · hero-shader-pack</title>
+  <link rel="stylesheet" href="../../shared/base.css" />
+  <link rel="stylesheet" href="../../shared/demo.css" />
+</head>
+<body>
+  <header class="hero" data-shader="caustics">
+    <div class="site-header"><span><a href="../../index.html">hero-shader-pack</a></span><span>caustics</span></div>
+    <h1>Sunlight on the pool floor.</h1>
+    <p>Slow, low-contrast interference lines of light over a soft lilac and peach floor.</p>
+    <div class="state" data-readout></div>
+  </header>
+
+  <main class="explain">
+    <div>
+      <p class="label">caustics</p>
+      <h2>Caustics</h2>
+    </div>
+    <p>The classic iterated sin/cos caustic, drawn as light lines rather than dark on a tinted base, kept slow and low in contrast so type stays readable. With <code>reactive: true</code> a gentle ripple spreads from the pointer.</p>
+    <div>
+      <p class="label">Usage</p>
+      <pre><code>import { mountHero, caustics } from 'hero-shader-pack';
+const hero = mountHero(document.querySelector('.hero'), caustics);
+// hero.destroy() on teardown</code></pre>
+    </div>
+    <div>
+      <p class="label">Force a fallback state</p>
+      <div class="controls">
+        <button data-force="" aria-pressed="true">Live</button>
+        <button data-force="reduced-motion" aria-pressed="false">Reduced motion</button>
+        <button data-force="no-webgl" aria-pressed="false">No WebGL</button>
+        <button data-force="slow" aria-pressed="false">Slow device</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../../src/demo/main.ts"></script>
+</body>
+</html>
