@@ -23,7 +23,7 @@ The hero element can hold any content; the shader renders behind it.
 
 ## Fallback
 
-Uses the shared ladder (reduced motion, no WebGL, slow start). The poster is a CSS gradient from `aurora.posterColors` (paper to soft rose), or pass `poster: '/hero.jpg'` to use a still frame. See the root README.
+Uses the shared ladder (reduced motion, no WebGL, slow start). The poster is a still of the ribbons, drawn on a 2D canvas with no WebGL and no image request. Pass `poster: '/hero.jpg'` to use your own image. See the root README.
 
 ## GPU cost
 

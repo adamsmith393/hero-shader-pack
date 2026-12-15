@@ -25,7 +25,7 @@ The hero element can hold any content; the shader renders behind it.
 
 ## Fallback
 
-Uses the shared ladder (reduced motion, no WebGL, slow start). The poster is a CSS gradient from `contour.posterColors` (paper to soft mauve), close enough to the shader's average wash that the hero still reads right when the shader never runs, or pass `poster: '/hero.jpg'` to use a still frame. See the root README.
+Uses the shared ladder (reduced motion, no WebGL, slow start). The poster is a still of the contour lines, drawn on a 2D canvas with no WebGL and no image request. Pass `poster: '/hero.jpg'` to use your own image. See the root README.
 
 ## GPU cost
 
