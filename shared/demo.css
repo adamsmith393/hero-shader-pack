@@ -90,3 +90,12 @@ pre {
 /* Light copy for dark-heavy shaders (halftone). */
 .hero--light-copy,
 .hero--light-copy a { color: #fff; }
+
+.with-clip { margin-top: 3rem; }
+/* Preview clip: above the list on small screens, beside it on wide ones. */
+.clip { display: block; width: 100%; max-width: 24rem; height: auto; aspect-ratio: 4 / 5; margin: 0 0 3rem; border: 1px solid var(--ink); background: var(--bg); }
+@media (min-width: 60rem) {
+  .with-clip { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; align-items: start; }
+  .with-clip .clip { grid-column: 2; grid-row: 1; margin: 0; }
+  .with-clip .list { grid-column: 1; grid-row: 1; margin: 0; }
+}

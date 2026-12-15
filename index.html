@@ -21,7 +21,9 @@
   <main class="index">
     <h1>Hero shaders with a fallback.</h1>
     <p>Animated WebGL backgrounds for hero sections. If a visitor has reduced motion on, has no WebGL or is on a slow GPU, they get a still image instead. You can supply your own.</p>
-    <ul>
+    <div class="with-clip">
+    <video class="clip" src="./clip.mp4" poster="./clip-poster.jpg" width="720" height="900" muted loop playsinline controls preload="none" aria-label="The noise grid shader running, then its still image after No WebGL is clicked. No sound."></video>
+    <ul class="list">
       <li><a href="./demos/gradient-mesh/index.html"><span>Gradient mesh</span><span>01</span></a></li>
       <li><a href="./demos/noise-grid/index.html"><span>Noise grid</span><span>02</span></a></li>
       <li><a href="./demos/halftone/index.html"><span>Halftone</span><span>03</span></a></li>
@@ -29,6 +31,11 @@
       <li><a href="./demos/caustics/index.html"><span>Caustics</span><span>05</span></a></li>
       <li><a href="./demos/contour/index.html"><span>Contour</span><span>06</span></a></li>
     </ul>
+    </div>
   </main>
+  <script>
+    // Plays by itself only when motion is welcome; otherwise it waits on the poster with its controls.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.clip').play().catch(() => {});
+  </script>
 </body>
 </html>
