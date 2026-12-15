@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Caustics · hero-shader-pack</title>
   <script type="module" crossorigin src="../../assets/main-CxQWOFJg.js"></script>
-  <link rel="stylesheet" crossorigin href="../../assets/demo-rWZE3O8z.css">
+  <link rel="stylesheet" crossorigin href="../../assets/demo-B1oQuSOa.css">
 </head>
 <body>
   <header class="hero" data-shader="caustics">
@@ -28,7 +28,15 @@ const hero = mountHero(document.querySelector('.hero'), caustics);
 // hero.destroy() on teardown</code></pre>
     </div>
     <div>
-      <p class="label">Force a fallback state</p>
+      <p class="label">The fallback</p>
+      <p>If a visitor has reduced motion on, has no WebGL or is on a slow GPU, they get a still image of the shader instead. The check is automatic. To use your own image, pass <code>poster</code>:</p>
+    </div>
+    <pre><code>mountHero(document.querySelector('.hero'), caustics, {
+  poster: '/hero.jpg',
+});</code></pre>
+    <p>Keep that image small, ideally under 200 KB. Every visitor downloads it, including those who get the animation, because it shows while the shader starts.</p>
+    <div>
+      <p class="label">See each fallback</p>
       <div class="controls">
         <button data-force="" aria-pressed="true">Live</button>
         <button data-force="reduced-motion" aria-pressed="false">Reduced motion</button>
