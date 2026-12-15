@@ -51,6 +51,34 @@ export default {
 On Next.js 16 or later, select webpack with `next dev --webpack` and
 `next build --webpack` so the hook runs. This configuration requires webpack.
 
+### Next.js with Turbopack
+
+Turbopack is the default bundler in Next.js 16. Install `raw-loader` with
+`npm install -D raw-loader`, then add this rule:
+
+```js
+// next.config.mjs
+export default {
+  turbopack: {
+    rules: {
+      '*.glsl': {
+        loaders: ['raw-loader'],
+        as: '*.js',
+      },
+    },
+  },
+};
+```
+
+The rule matches the file path (`*.glsl`) and also applies to imports with
+`?raw`. Keep the existing import, for example
+`import fragment from './fragment.glsl?raw'`, and run `next dev` or `next build`
+without `--webpack`.
+
+The loader emits ES modules. If your app's `package.json` explicitly sets
+`"type": "commonjs"`, use an ES module package or remove that setting for a
+standard Next.js app.
+
 ## Usage
 
 ```ts
