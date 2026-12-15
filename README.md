@@ -71,7 +71,7 @@ hero.destroy(); // disposes geometry, material, renderer; removes all listeners 
 
 Checked in order. The first hit renders the poster and the GL loop never starts (or stops, for the runtime cases). The decision is exposed as `data-hero-state` on the element.
 
-The poster is a still of the shader drawn on a 2D canvas (no WebGL, no image request), painted only when a fallback triggers. `gradient-mesh` uses a plain CSS gradient. Pass `poster` to use your own image instead.
+The poster is a still of the shader drawn on a 2D canvas (no WebGL, no image request), painted only when a fallback triggers. `gradient-mesh` uses a plain CSS gradient. Pass `poster` to use your own image instead. Keep it small, ideally under 200 KB: every visitor downloads it, including those who get the animation, because it shows while the shader starts.
 
 | # | Check | `data-hero-state` |
 |---|-------|-------------------|
