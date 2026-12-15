@@ -24,7 +24,7 @@ export function paintPoster(ctx: CanvasRenderingContext2D, width: number, height
   paintPixels(ctx, width, height, Math.max(1, height / 270), (fx, fy) => {
     const x = (fx - width / 2) / height;
     const y = (fy - height / 2) / height;
-    const c = clamp(caustic(x * 6 + 11, y * 6 + 11), 0, 1);
+    const c = clamp(caustic(x * 6 - 250, y * 6 - 250), 0, 1);
     const drift = snoise(x * 0.8, y * 0.8 + 4.2);
     let col = mix(LILAC, PEACH, smoothstep(-0.6, 0.9, drift) * 0.45);
     col = mix(col, PAPER, 0.18);

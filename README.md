@@ -114,6 +114,21 @@ Other runtime behaviour: rendering pauses while the hero is offscreen (Intersect
 
 ## Shaders
 
+Click a still to open its live demo.
+
+<table>
+  <tr>
+    <td align="center"><a href="https://adamsmith393.github.io/hero-shader-pack/demos/gradient-mesh/index.html"><img src="docs/stills/gradient-mesh.jpg" alt="Peach and lilac gradient folded into soft swirls" width="260"><br>gradient-mesh</a></td>
+    <td align="center"><a href="https://adamsmith393.github.io/hero-shader-pack/demos/noise-grid/index.html"><img src="docs/stills/noise-grid.jpg" alt="Fine dot-and-line grid bent by noise, with a few orange dots" width="260"><br>noise-grid</a></td>
+    <td align="center"><a href="https://adamsmith393.github.io/hero-shader-pack/demos/halftone/index.html"><img src="docs/stills/halftone.jpg" alt="Black halftone dots on paper with patches of orange dots" width="260"><br>halftone</a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://adamsmith393.github.io/hero-shader-pack/demos/aurora/index.html"><img src="docs/stills/aurora.jpg" alt="Soft horizontal ribbons of peach and lilac light" width="260"><br>aurora</a></td>
+    <td align="center"><a href="https://adamsmith393.github.io/hero-shader-pack/demos/caustics/index.html"><img src="docs/stills/caustics.jpg" alt="Pale lines of light over a lilac and peach floor" width="260"><br>caustics</a></td>
+    <td align="center"><a href="https://adamsmith393.github.io/hero-shader-pack/demos/contour/index.html"><img src="docs/stills/contour.jpg" alt="Thin grey contour lines over pale paper" width="260"><br>contour</a></td>
+  </tr>
+</table>
+
 | Shader | Look | Export | Docs |
 |--------|------|--------|------|
 | `gradient-mesh` | Slow domain-warped gradient, calm and premium | `gradientMesh` | [README](src/shaders/gradient-mesh/README.md) |

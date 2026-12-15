@@ -25,7 +25,7 @@ float caustic(vec2 p, float t) {
 void main() {
   float aspect = uResolution.x / uResolution.y;
   vec2 uv = (vUv - 0.5) * vec2(aspect, 1.0);
-  vec2 p = uv * 6.0 + 11.0;
+  vec2 p = uv * 6.0 - 250.0; // the large offset sets the line brightness; near 0 it all clips to white
   float t = uTime * 0.18 + 23.0;
 
   if (uPointer.x >= 0.0) { // reactive: a gentle ripple centred on the pointer
