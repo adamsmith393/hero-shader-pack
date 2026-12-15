@@ -1,6 +1,6 @@
 # hero-shader-pack
 
-![A tour of hero shaders: gradient mesh, noise grid, halftone, aurora and caustics, each behind a real headline](docs/tour.webp)
+<a href="https://adamsmith393.github.io/hero-shader-pack/"><img src="docs/clip.gif" alt="The noise grid shader running, then its still image after No WebGL is clicked" width="480"></a>
 
 Drop-in WebGL hero backgrounds for agency sites. The selling point is the fallback: every hero degrades to a static poster when motion or the GPU is not appropriate.
 
