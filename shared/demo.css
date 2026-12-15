@@ -28,10 +28,14 @@
   font: var(--step--1) var(--mono);
   letter-spacing: 0.04em;
 }
+@media (max-width: 60rem) { /* no room beside the paragraph */
+  .hero .state { position: static; margin-top: 1rem; }
+}
 .hero .state b { color: var(--accent); font-weight: 600; }
 
 .explain {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* long code lines scroll instead of widening the page */
   gap: var(--space);
   max-width: 64rem;
   margin: 0 auto;
