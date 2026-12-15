@@ -40,7 +40,8 @@ export function mountHero(el: HTMLElement, shader: HeroShader, opts: MountOption
   const layer = document.createElement('div');
   layer.setAttribute('aria-hidden', 'true');
   layer.style.cssText = 'position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none';
-  layer.appendChild(createPoster(shader, posterUrl));
+  const poster = createPoster(shader, dprCap, posterUrl);
+  layer.appendChild(poster.el);
   const canvas = document.createElement('canvas');
   canvas.style.cssText = `position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity ${FADE_MS}ms ease`;
   layer.appendChild(canvas);
@@ -67,6 +68,7 @@ export function mountHero(el: HTMLElement, shader: HeroShader, opts: MountOption
   const setState = (next: HeroState) => {
     state = next;
     el.dataset.heroState = next;
+    if (next !== 'running') poster.show();
   };
 
   function releaseGL() {
@@ -205,6 +207,7 @@ export function mountHero(el: HTMLElement, shader: HeroShader, opts: MountOption
       canvas.removeEventListener('webglcontextlost', onContextLost);
       el.removeEventListener('pointermove', onPointer);
       releaseGL();
+      poster.dispose();
       layer.remove();
       delete el.dataset.heroState;
       el.style.position = prevPosition;

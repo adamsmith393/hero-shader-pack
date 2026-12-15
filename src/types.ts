@@ -16,14 +16,19 @@ export interface HeroShader {
   fragment: string;
   /** Extra uniforms. Values are copied per mount, so one shader can back many heroes. */
   uniforms?: Record<string, IUniform>;
-  /** Start/end colours of the CSS-gradient poster (used when no poster image is given). */
+  /** Start/end colours of the CSS gradient shown first, and under the still. */
   posterColors: [string, string];
+  /**
+   * Draws a still of the shader for the fallback states, on a 2D canvas. Size is in
+   * drawing-buffer pixels and y points up, like `gl_FragCoord`. Without it the gradient shows.
+   */
+  paintPoster?: (ctx: CanvasRenderingContext2D, width: number, height: number) => void;
 }
 
 export interface MountOptions {
   /** Max device pixel ratio for the drawing buffer. Default 1.5. */
   dprCap?: number;
-  /** URL of a static poster image. Falls back to a CSS gradient from `posterColors`. */
+  /** URL of a static poster image. Replaces the shader's own still. */
   poster?: string;
   /** Feed pointer position to `uPointer`. Default false. */
   reactive?: boolean;

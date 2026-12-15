@@ -58,7 +58,7 @@ import { mountHero, gradientMesh } from './hero-shader-pack';
 
 const hero = mountHero(document.querySelector('.hero')!, gradientMesh, {
   dprCap: 1.5,        // max device pixel ratio (default 1.5)
-  poster: '/hero.jpg', // optional still; otherwise a CSS gradient from the shader's posterColors
+  poster: '/hero.jpg', // optional image; otherwise the shader draws its own still
   reactive: false,    // feed pointer position to the shader (default false)
 });
 
@@ -70,6 +70,8 @@ hero.destroy(); // disposes geometry, material, renderer; removes all listeners 
 ## The fallback ladder
 
 Checked in order. The first hit renders the poster and the GL loop never starts (or stops, for the runtime cases). The decision is exposed as `data-hero-state` on the element.
+
+The poster is a still of the shader drawn on a 2D canvas (no WebGL, no image request), painted only when a fallback triggers. `gradient-mesh` uses a plain CSS gradient. Pass `poster` to use your own image instead.
 
 | # | Check | `data-hero-state` |
 |---|-------|-------------------|
@@ -93,7 +95,7 @@ Other runtime behaviour: rendering pauses while the hero is offscreen (Intersect
 | `caustics` | Slow, low-contrast pool-floor caustic light | `caustics` | [README](src/shaders/caustics/README.md) |
 | `contour` | Slow topographic lines over paper, precise and calm | `contour` | [README](src/shaders/contour/README.md) |
 
-A shader is `{ name, fragment, uniforms?, posterColors }`. The runtime prepends `uniform float uTime; uniform vec2 uResolution; uniform vec2 uPointer; varying vec2 vUv;` to `fragment`; `uPointer` is `(-1, -1)` unless `reactive: true` and the pointer has moved.
+A shader is `{ name, fragment, uniforms?, posterColors, paintPoster? }`. `posterColors` is the CSS gradient shown before the first frame; `paintPoster(ctx, width, height)` draws the still, and without it the gradient is the poster. The runtime prepends `uniform float uTime; uniform vec2 uResolution; uniform vec2 uPointer; varying vec2 vUv;` to `fragment`; `uPointer` is `(-1, -1)` unless `reactive: true` and the pointer has moved.
 
 ## Develop
 

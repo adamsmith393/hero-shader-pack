@@ -33,7 +33,13 @@ function remount(force: ForceState | undefined) {
 }
 
 for (const b of buttons) {
-  b.addEventListener('click', () => remount((b.dataset.force || undefined) as ForceState | undefined));
+  b.addEventListener('click', () => {
+    remount((b.dataset.force || undefined) as ForceState | undefined);
+    // The hero is above the buttons: bring it into view so the swap is visible. The slow
+    // rung needs this too, since it counts frames and an offscreen hero does not render.
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    hero.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  });
 }
 
 // The slow rung only triggers after ~30 frames, so keep the readout live.
