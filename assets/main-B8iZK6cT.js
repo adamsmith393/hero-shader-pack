@@ -4099,7 +4099,7 @@ float caustic(vec2 p, float t) {
 void main() {
   float aspect = uResolution.x / uResolution.y;
   vec2 uv = (vUv - 0.5) * vec2(aspect, 1.0);
-  vec2 p = uv * 6.0 + 11.0;
+  vec2 p = uv * 6.0 - 250.0; // the large offset sets the line brightness; near 0 it all clips to white
   float t = uTime * 0.18 + 23.0;
 
   if (uPointer.x >= 0.0) { // reactive: a gentle ripple centred on the pointer
@@ -4125,7 +4125,7 @@ void main() {
   col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }
-`,vc=[1,.99,.97],yc=23;function bc(e,t){let n=e,r=t,i=1;for(let a=0;a<5;a++){let o=yc*(1-3.5/(a+1)),s=e+Math.cos(o-n)+Math.sin(o+r);r=t+Math.sin(o-r)+Math.cos(o+n),n=s;let c=e*.005/Math.sin(n+o),l=t*.005/Math.cos(r+o);i+=1/Math.sqrt(c*c+l*l)}return Math.abs(1.17-(i/5)**1.4)**8}function xc(e,t,n){rc(e,t,n,Math.max(1,n/270),(e,r)=>{let i=(e-t/2)/n,a=(r-n/2)/n,o=$s(bc(i*6+11,a*6+11),0,1),s=tc(Xs,Ys,ec(-.6,.9,oc(i*.8,a*.8+4.2))*.45);return s=tc(s,Js,.18),s=tc(s,vc,o*.55),tc(s,Zs,ec(.85,1,o)*.06)})}var Sc={name:`caustics`,fragment:`${Gs}\n${_c}`,posterColors:[`#d9d6e6`,`#ece0d8`],paintPoster:xc},Cc=`// contour: slow topographic lines over paper. One low-frequency elevation field
+`,vc=[1,.99,.97],yc=23;function bc(e,t){let n=e,r=t,i=1;for(let a=0;a<5;a++){let o=yc*(1-3.5/(a+1)),s=e+Math.cos(o-n)+Math.sin(o+r);r=t+Math.sin(o-r)+Math.cos(o+n),n=s;let c=e*.005/Math.sin(n+o),l=t*.005/Math.cos(r+o);i+=1/Math.sqrt(c*c+l*l)}return Math.abs(1.17-(i/5)**1.4)**8}function xc(e,t,n){rc(e,t,n,Math.max(1,n/270),(e,r)=>{let i=(e-t/2)/n,a=(r-n/2)/n,o=$s(bc(i*6-250,a*6-250),0,1),s=tc(Xs,Ys,ec(-.6,.9,oc(i*.8,a*.8+4.2))*.45);return s=tc(s,Js,.18),s=tc(s,vc,o*.55),tc(s,Zs,ec(.85,1,o)*.06)})}var Sc={name:`caustics`,fragment:`${Gs}\n${_c}`,posterColors:[`#d9d6e6`,`#ece0d8`],paintPoster:xc},Cc=`// contour: slow topographic lines over paper. One low-frequency elevation field
 // (2 simplex octaves) is sliced into evenly spaced levels; the lines are the
 // iso-bands of that field, drawn soft and low-contrast so they sit behind type.
 // Cost: 2 simplex evaluations per pixel, single drift; no loops, no trig except
