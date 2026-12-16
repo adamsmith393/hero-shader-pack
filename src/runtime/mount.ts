@@ -141,7 +141,7 @@ export function mountHero(el: HTMLElement, shader: HeroShader, opts: MountOption
   };
   const onContextLost = (e: Event) => {
     e.preventDefault();
-    toPoster('poster-no-webgl');
+    if (state === 'running') toPoster('poster-no-webgl'); // our own releaseGL() also lands here
   };
 
   if (motion.reduced) {
